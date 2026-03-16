@@ -1,0 +1,79 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #3c5c7c;
+    font-size: 16px;
+    line-height: 1.5;
+}
+body {
+    background: linear-gradient(to right, #ff7a59, #feb47b); /* تدرج لوني لغروب الشمس */
+    font-family: Arial, sans-serif;
+}
+
+
+button, input, textarea {
+    font-size: 1rem;
+    padding: 10px;
+    width: 100%; /* يجعل الحقول تمتد على عرض الشاشة الصغيرة */
+    max-width: 400px; /* يمنع الحقول من أن تكون كبيرة جداً */
+}
+
+h1, h2 {
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    padding: 20px 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-bottom: 3px solid #ff8c00;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Main Content */
+main {
+    flex: 2;
+    padding: 30px;
+    background: #fff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    margin: 30px auto;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+}
+
+/* Section */
+section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #fff;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    transition: transform 0.3s ease-in-out;
+}
+
+section:hover {
+    transform: translateY(-5px);
+}
+

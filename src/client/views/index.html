@@ -2,44 +2,88 @@
 <html lang="en" dir="ltr">
     <head>
         <meta charset="utf-8">
-        <title>Test</title>
-        <script type="text/javascript" src="/js/nameChecker.js"></script>
-        <script type="text/javascript" src="/js/formHandler.js"></script>
-        <link rel="stylesheet" href="/styles/resets.css">
-        <link rel="stylesheet" href="/styles/base.css">
-        <link rel="stylesheet" href="/styles/header.css">
-        <link rel="stylesheet" href="/styles/form.css">
-        <link rel="stylesheet" href="/styles/footer.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Travel Planner</title>
+        
+        <link rel="stylesheet" href="../styles/resets.css">
+        <link rel="stylesheet" href="../styles/base.css">
+        <link rel="stylesheet" href="../styles/header.css">
+        <link rel="stylesheet" href="../styles/form.css">
+        <link rel="stylesheet" href="../styles/footer.css">
     </head>
 
     <body>
-
         <header>
-            <div class="">
-                Logo
-            </div>
-            <div class="">
-                navigation
-            </div>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+            <i class="fas fa-plane"></i>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="return Client.showSection('home')">Add trips</a></li>
+                  <li><a href="#" onclick="return Client.showSection('trips')">Trips</a></li>
+                   <li><a href="#" onclick="return Client.showSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
         </header>
 
         <main>
-            <section>
-                <form class="" onsubmit="return handleSubmit(event)">
-                    <input id="name" type="text" name="input" value="" onblur="onBlur()" placeholder="Name">
-                    <input type="submit" name="" value="submit" onclick="return handleSubmit(event)" onsubmit="return handleSubmit(event)">
-                </form>
+            
+            <section id="trip-form" class="trip-form">
+                <h1>Plan Your Trip</h1>
+                <form onsubmit="return Client.handleSubmit(event)">
+                    <input id="destination" type="text" name="destination" placeholder="Enter Destination">
+                    <input id="date" type="date" name="date">
+                    <input id="tripDays" type="number" name="tripDays" min="1" value="5" placeholder="Duration (days)">
+                    
+                    <!-- Todo List and Packing List inputs -->
+                    <textarea id="todoList" placeholder="Enter your to-do list, one task per line..."></textarea>
+                    <textarea id="packingList" placeholder="Enter your packing list, one item per line..."></textarea>
+                    
+                    <button type="submit">Add Trip</button>
+                </form>        
+                <div id="results1" class="results-container"></div>
             </section>
 
-            <section>
-                <strong>Form Results:</strong>
-                <div id="results"></div>
+            <section id="trip-results" class="trip-results">
+                <h2>Your Trips</h2>
+                <div id="results" class="results-container">           
+                    <img id="cityImage" alt="City Image" class="city-image" style="max-width: 200px; height: auto; display: none;" />
+                    <div id="trip-details" class="trip-info">
+                        <p id="place"></p>
+                        <p id="country"></p>
+                        <p id="latitude"></p>
+                        <p id="longitude"></p>
+                        <p id="countryCode"></p>                       
+                    </div>
+                </div>
             </section>
+            <section id="contactSection" style="display: none;">
+                <h2>Social media:</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/mohammad.k.dwabsheh/" target="_blank">Facebook</a></li>
+                    <li><a href="https://x.com/mmddwbs1?s=21" target="_blank">Twitter</a></li>
+                    <li><a href="https://www.linkedin.com/in/mohammad-dawabsheh-193050308?
+                        utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">linkedin</a></li>
+                </ul>
+            </section>
+         
         </main>
 
         <footer>
-            <p>This is a footer</p>
+            <p>&copy; 2025 Travel Planner. All rights reserved.</p>
         </footer>
+        
+        <script>
+        
+            if ('serviceWorker' in navigator) {
+               window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/service-worker.js');
+                });
+            }
 
+          
+        </script>
     </body>
 </html>
