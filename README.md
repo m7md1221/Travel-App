@@ -1,61 +1,66 @@
 # Travel App
 
-##  Description
-This application helps users discover information about various cities and trips based on input data. Users can search for trips, view detailed information, and manage trips efficiently. The app is built using **Express.js** for the backend and **Webpack** for the frontend.
+A trip planner. You enter a city, a date and a number of days, and the app shows where it is, the weather forecast and a photo. You can add a to-do list and a packing list to each trip.
 
-##  Features
-- **City Trip Search**: Allows users to search for trips by city.
-- **Detailed Trip Information**: Displays detailed info about each trip, including dates, destinations, and more.
-- **Trip Management**: Users can add, update, or view trip details, making it easy to plan their upcoming adventures.
-- **Responsive Design**: Fully optimized for both desktop and mobile devices.
+This is coursework, built on Udacity's webpack and Express starter project.
 
-##  Technologies Used
-- **Frontend**: Webpack, HTML, CSS, JavaScript
-- **Backend**: Express.js, Node.js
-- **Version Control**: Git
+![A saved trip, running locally with invented data and a stand-in picture](docs/trip.png)
 
-##  Requirements
-Make sure you have the following installed before running the project:
-- **Node.js** v22.12.0 (or a compatible version)
-- **npm** (Node Package Manager)
+## Features
 
-##  Installation & Setup
-To get started, follow these steps:
+- Finds the city through GeoNames
+- Weather forecast from OpenWeather and a city photo from Pixabay
+- To-do list and packing list for each trip
+- Trips are saved in the browser, sorted by date, with past trips marked
+- Print a trip, export it to PDF, or delete it
+- A service worker in the production build
 
-1. **Clone the Repository**:
-   ```sh
-   git clone git@github.com:[your-user-name]/webpack-express.git
-   ```
-2. **Navigate into the Project Directory**:
-   ```sh
-   cd webpack-express
-   ```
-3. **Install Dependencies**:
-   ```sh
-   npm install
-   ```
-4. **Start the Development Server**:
-   ```sh
-   npm start
-   ```
-   The app will be available at `http://localhost:8082`
+## Stack
 
-##  Dependencies
-This project uses the following main dependencies:
-- **Express.js** – Web framework for Node.js
-- **Webpack** – Module bundler
-- **dotenv** – Loads environment variables from a `.env` file
-- **cors** – Enables Cross-Origin Resource Sharing
-- **body-parser** – Parses incoming request bodies
+Express, webpack, Babel, Sass, Workbox, Jest
 
-##  Contribution
-If you'd like to contribute:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-name`).
-3. Make your changes and commit them (`git commit -m 'Add new feature'`).
-4. Push to your branch (`git push origin feature-name`).
-5. Submit a pull request!
+## Run it
 
-##  License
-This project is licensed under the MIT License.
+You need Node.js 22 and free accounts at [GeoNames](https://www.geonames.org/login), [OpenWeather](https://openweathermap.org/api) and [Pixabay](https://pixabay.com/api/docs/).
 
+```bash
+git clone https://github.com/m7md1221/Travel-App.git
+cd Travel-App
+npm install
+```
+
+Copy `.env.example` to `.env` and fill in your GeoNames username and the two API keys. Then build the page and start the server:
+
+```bash
+npm run build-prod
+npm start
+```
+
+Open http://localhost:8082.
+
+## Tests
+
+```bash
+npm test
+```
+
+Build the page first. The weather test calls OpenWeather, so it fails without a real key in `.env`.
+
+## Structure
+
+```text
+src/server/index.js   Express server; keeps the API keys away from the browser
+src/client/js/        Form, trips, printing and PDF export
+src/client/styles/    Sass files
+src/client/views/     The page
+test/                 Jest tests
+```
+
+## Not finished yet
+
+- The forecast covers about four days from today, not the dates of the trip.
+- The page always calls `localhost:8082`, so it works only on your own computer.
+
+## Credits
+
+The project starts from Udacity's webpack and Express starter. Its first commits (2019 to 2021) are by alyssamhope, Sarai, berkeleycole, Deepanshu Prajapati, SudKul and ronny-udacity.

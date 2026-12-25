@@ -1,3 +1,4 @@
+import { escapeHtml } from './escapeHtml';
 import { exportTripToPDF } from './exportTripToPDF';
 import { printTrip } from './printTrip';
 import { removeFromStorage } from './removeTripFromLocalStorage';
@@ -58,22 +59,22 @@ export function displayTrip(tripData) {
     
 
     tripDiv.innerHTML = `
-        <p>Place: ${tripData.place}</p>
-        <p>Country: ${tripData.country}</p>
-        <p>Latitude: ${tripData.lat}</p>
-        <p>Longitude: ${tripData.lng}</p>
-        <p>Country Code: ${tripData.countryCode}</p>
-        <p>Date of Travel: ${tripData.date}</p>
-        <p>End of Trip: ${tripData.formattedEndDate}</p>
-        <p>Trip Duration: ${tripData.tripDays} days</p>
+        <p>Place: ${escapeHtml(tripData.place)}</p>
+        <p>Country: ${escapeHtml(tripData.country)}</p>
+        <p>Latitude: ${escapeHtml(tripData.lat)}</p>
+        <p>Longitude: ${escapeHtml(tripData.lng)}</p>
+        <p>Country Code: ${escapeHtml(tripData.countryCode)}</p>
+        <p>Date of Travel: ${escapeHtml(tripData.date)}</p>
+        <p>End of Trip: ${escapeHtml(tripData.formattedEndDate)}</p>
+        <p>Trip Duration: ${escapeHtml(tripData.tripDays)} days</p>
         <hr>
         <h4>To do List</h4>
-        <ul>${(tripData.todoList && tripData.todoList.length > 0) ? tripData.todoList.map(item => `<li>${item}</li>`).join('') : '<li>No items</li>'}</ul>
+        <ul>${(tripData.todoList && tripData.todoList.length > 0) ? tripData.todoList.map(item => `<li>${escapeHtml(item)}</li>`).join('') : '<li>No items</li>'}</ul>
         <h4>Packing List</h4>
-        <ul>${(tripData.packingList && tripData.packingList.length > 0) ? tripData.packingList.map(item => `<li>${item}</li>`).join('') : '<li>No items</li>'}</ul>
+        <ul>${(tripData.packingList && tripData.packingList.length > 0) ? tripData.packingList.map(item => `<li>${escapeHtml(item)}</li>`).join('') : '<li>No items</li>'}</ul>
         <h4>Weather Forecast</h4>
         <ul>${tripData.weatherData ? tripData.weatherData.map(forecast => `
-            <li>${new Date(forecast.dt * 1000).toLocaleDateString()}: ${forecast.main.temp}°C, ${forecast.weather[0].description}</li>
+            <li>${new Date(forecast.dt * 1000).toLocaleDateString()}: ${escapeHtml(forecast.main.temp)}°C, ${escapeHtml(forecast.weather[0].description)}</li>
         `).join('') : '<li>No weather data available</li>'}</ul>
     `;
 

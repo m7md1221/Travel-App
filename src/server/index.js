@@ -13,9 +13,6 @@ app.use(express.static('dist'));
 app.use(express.static(path.join(__dirname, 'client'))); // تقديم الملفات الثابتة
 
 console.log('PORT:', PORT);
-console.log('GEONAMES_USERNAME:', process.env.GEONAMES_USERNAME);
-console.log('WEATHER_API_KEY:', process.env.OPENWEATHER_API_KEY);
-console.log('PIXABAY_API_KEY:', process.env.PIXABAY_API_KEY);
 module.exports = { app, server };
 
 app.get('/', (req, res) => {
@@ -37,7 +34,7 @@ app.post('/geonames', async (req, res) => {
         });
         res.json(response.data);
     } catch (error) {
-        console.error('Error fetching data from GeoNames:', error);
+        console.error('Error fetching data from GeoNames:', error.message);
         res.status(500).json({ error: 'Error fetching data from GeoNames' });
     }
 });
@@ -59,7 +56,7 @@ app.post('/weather', async (req, res) => {
         });
         res.json(response.data);
     } catch (error) {
-        console.error('Error fetching weather data:', error);
+        console.error('Error fetching weather data:', error.message);
         res.status(500).json({ error: 'Error fetching weather data' });
     }
 });
@@ -80,7 +77,7 @@ app.post('/city-image', async (req, res) => {
         });
         res.json(response.data);
     } catch (error) {
-        console.error('Error fetching city image:', error);
+        console.error('Error fetching city image:', error.message);
         res.status(500).json({ error: 'Error fetching city image' });
     }
 });

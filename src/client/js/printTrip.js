@@ -1,3 +1,5 @@
+import { escapeHtml } from './escapeHtml';
+
 
 export function printTrip(tripData) {
     let printWindow = window.open('', '', 'width=600,height=600');
@@ -239,31 +241,31 @@ export function printTrip(tripData) {
     </head>
     <body>
         <h2>Trip Details</h2>
-        <img src="${tripData.cityImageUrl}" class="trip-image" />
+        <img src="${escapeHtml(tripData.cityImageUrl)}" class="trip-image" />
         <div class="trip-details">
-            <p><strong>Place:</strong> ${tripData.place}</p>
-            <p><strong>Country:</strong> ${tripData.country}</p>
-            <p><strong>Date of Travel:</strong> ${tripData.date}</p>
-            <p><strong>End of Trip:</strong> ${tripData.formattedEndDate}</p>
-            <p><strong>Duration of Trip:</strong> ${tripData.tripDays} days</p>
-            <p><strong>Latitude:</strong> ${tripData.lat}</p>
-            <p><strong>Longitude:</strong> ${tripData.lng}</p>
-            <p><strong>Country Code:</strong> ${tripData.countryCode}</p>
+            <p><strong>Place:</strong> ${escapeHtml(tripData.place)}</p>
+            <p><strong>Country:</strong> ${escapeHtml(tripData.country)}</p>
+            <p><strong>Date of Travel:</strong> ${escapeHtml(tripData.date)}</p>
+            <p><strong>End of Trip:</strong> ${escapeHtml(tripData.formattedEndDate)}</p>
+            <p><strong>Duration of Trip:</strong> ${escapeHtml(tripData.tripDays)} days</p>
+            <p><strong>Latitude:</strong> ${escapeHtml(tripData.lat)}</p>
+            <p><strong>Longitude:</strong> ${escapeHtml(tripData.lng)}</p>
+            <p><strong>Country Code:</strong> ${escapeHtml(tripData.countryCode)}</p>
 
             <div class="todo-list">
                 <h4>Todo List</h4>
-                <ul>${tripData.todoList.map(item => `<li>${item}</li>`).join('')}</ul>
+                <ul>${tripData.todoList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
             </div>
 
             <div class="packing-list">
                 <h4>Packing List</h4>
-                <ul>${tripData.packingList.map(item => `<li>${item}</li>`).join('')}</ul>
+                <ul>${tripData.packingList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
             </div>
 
             <div class="weather-forecast">
                 <h4>Weather Forecast</h4>
                 <ul>${tripData.weatherData ? tripData.weatherData.map(forecast => `
-                    <li>${new Date(forecast.dt * 1000).toLocaleDateString()}: ${forecast.main.temp}°C, ${forecast.weather[0].description}</li>
+                    <li>${new Date(forecast.dt * 1000).toLocaleDateString()}: ${escapeHtml(forecast.main.temp)}°C, ${escapeHtml(forecast.weather[0].description)}</li>
                 `).join('') : '<li>No weather data available</li>'}</ul>
             </div>
 
